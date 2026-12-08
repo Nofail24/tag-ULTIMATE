@@ -139,14 +139,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 20.0
+"speed": 2.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_el37e")
 }],
 "loop": 1,
-"name": &"jump",
+"name": &"jumping",
 "speed": 20.0
 }, {
 "frames": [{
@@ -187,14 +187,14 @@ animations = [{
 "texture": SubResource("AtlasTexture_u2kg2")
 }],
 "loop": 1,
-"name": &"run",
+"name": &"running",
 "speed": 20.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dwu4l"]
 size = Vector2(23.666668, 31)
 
-[node name="player 1" type="CharacterBody2D" unique_id=1502040373]
+[node name="player_1" type="CharacterBody2D" unique_id=1502040373]
 scale = Vector2(3, 3)
 script = ExtResource("1_vod78")
 
@@ -203,7 +203,9 @@ texture_filter = 1
 position = Vector2(0.6666667, 3.6666667)
 sprite_frames = SubResource("SpriteFrames_dwu4l")
 animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.573214
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1026353035]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1026353035]
 position = Vector2(1.8333335, 5.5)
 shape = SubResource("RectangleShape2D_dwu4l")
