@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c3g3jajlj2dh0"]
 
+[ext_resource type="Script" uid="uid://jgh6b6ucj0sa" path="res://character_body_2d.gd" id="1_4vejd"]
 [ext_resource type="Texture2D" uid="uid://80i5cyth8g5y" path="res://assets/images/Pink Man/Idle (32x32).png" id="1_g2brh"]
 [ext_resource type="Texture2D" uid="uid://d0j6ew4md67y0" path="res://assets/images/Pink Man/Jump (32x32).png" id="2_dn4c7"]
 [ext_resource type="Texture2D" uid="uid://ceil3j0mdgsdg" path="res://assets/images/Pink Man/Run (32x32).png" id="3_dn4c7"]
@@ -193,8 +194,12 @@ animations = [{
 "speed": 20.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dwu4l"]
+size = Vector2(23.666668, 31)
+
 [node name="player 1" type="CharacterBody2D" unique_id=1502040373]
 scale = Vector2(3, 3)
+script = ExtResource("1_4vejd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2015529682]
 position = Vector2(0.5, 3.5)
@@ -205,3 +210,7 @@ texture_filter = 1
 position = Vector2(0.6666667, 3.6666667)
 sprite_frames = SubResource("SpriteFrames_dwu4l")
 animation = &"idle"
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1026353035]
+position = Vector2(1.8333335, 5.5)
+shape = SubResource("RectangleShape2D_dwu4l")
