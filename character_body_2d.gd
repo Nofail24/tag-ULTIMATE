@@ -3,9 +3,12 @@ extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var jump_sound: AudioStreamPlayer = $jumpSound
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
-
+var SPEED = 300.0
+var JUMP_VELOCITY = -400.0
+const CROUCH_SPEED := 80
+const CROUCH_JUMP_VELOCITY := -200
+const SPEED_NORM = 300.0
+const JUMP_VELOCITY_NORM = -400.0
 func _physics_process(delta: float) -> void:
 	# Gravity
 	if not is_on_floor():
@@ -15,6 +18,7 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		jump_sound.play()
+	
 
 	# Movement
 	var direction := Input.get_axis("left", "right")
@@ -25,16 +29,22 @@ func _physics_process(delta: float) -> void:
 
 	# Facing direction (keeps last direction when idle)
 	if velocity.x > 0:
-		animated_sprite_2d.flip_h = false
-	elif velocity.x < 0:
 		animated_sprite_2d.flip_h = true
+	elif velocity.x < 0:
+		animated_sprite_2d.flip_h = false
 
 	# Animations (matches your actual animation names)
-	if not is_on_floor():
+	if Input.is_action_pressed("down"):
+		animated_sprite_2d.play("crouch")
+		SPEED = CROUCH_SPEED
+		JUMP_VELOCITY = CROUCH_JUMP_VELOCITY
+	elif not is_on_floor():
 		animated_sprite_2d.play("jump")
 	elif abs(velocity.x) > 1:
-		animated_sprite_2d.play("running")
+		animated_sprite_2d.play("run")
 	else:
 		animated_sprite_2d.play("idle")
+		SPEED = SPEED_NORM
+		JUMP_VELOCITY = JUMP_VELOCITY_NORM
 
 	move_and_slide()
