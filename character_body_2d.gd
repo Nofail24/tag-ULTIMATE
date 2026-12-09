@@ -9,8 +9,13 @@ const JUMP_VELOCITY = -400.0
 
 func _physics_process(delta: float) -> void:
 	# animations
-	if velocity.x > 1 or velocity.x < -1 : "running"
-	if velocity.x == 0 and velocity.y == 0 : "idle"
+	if velocity.is_equal_approx(Vector2.ZERO): animated_sprite_2d.play("idle")
+	if velocity.x > 1 or velocity.x < -1 : animated_sprite_2d.play("run")
+	if velocity.x > 0:
+		animated_sprite_2d.flip_h = false
+	elif velocity.x < 0:
+		animated_sprite_2d.flip_h = true
+	
 		
 	# Add the gravity.
 	if not is_on_floor():

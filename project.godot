@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="TAG ULTIMATE"
-run/main_scene="uid://c0e1dhj24su1u"
+run/main_scene="uid://osaelxmaqdpr"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
