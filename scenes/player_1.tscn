@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://80i5cyth8g5y" path="res://assets/images/Pink Man/Idle (32x32).png" id="2_wqd30"]
 [ext_resource type="Texture2D" uid="uid://d0j6ew4md67y0" path="res://assets/images/Pink Man/Jump (32x32).png" id="3_f2c3w"]
 [ext_resource type="Texture2D" uid="uid://ceil3j0mdgsdg" path="res://assets/images/Pink Man/Run (32x32).png" id="4_jkihx"]
+[ext_resource type="AudioStream" uid="uid://bs3p5guum388r" path="res://assets/sounds/jump.wav" id="5_wqd30"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4vejd"]
 atlas = ExtResource("2_wqd30")
@@ -146,7 +147,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_el37e")
 }],
 "loop": 1,
-"name": &"jumping",
+"name": &"jump",
 "speed": 20.0
 }, {
 "frames": [{
@@ -202,10 +203,12 @@ script = ExtResource("1_vod78")
 texture_filter = 1
 position = Vector2(0.6666667, 3.6666667)
 sprite_frames = SubResource("SpriteFrames_dwu4l")
-animation = &"idle"
+animation = &"jump"
 autoplay = "idle"
-frame_progress = 0.573214
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1026353035]
 position = Vector2(1.8333335, 5.5)
 shape = SubResource("RectangleShape2D_dwu4l")
+
+[node name="jumpSound" type="AudioStreamPlayer" parent="." unique_id=2047275730]
+stream = ExtResource("5_wqd30")
