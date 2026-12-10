@@ -2,13 +2,15 @@ extends CharacterBody2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var jump_sound: AudioStreamPlayer = $jumpSound
+@onready var bg_music: AudioStreamPlayer2D = $"../BG_MUSIC"
 
 var SPEED = 300.0
-var JUMP_VELOCITY = -400.0
-const CROUCH_SPEED := 80
-const CROUCH_JUMP_VELOCITY := -200
+var JUMP_VELOCITY = -600.0
+const CROUCH_SPEED := 400.0
+const CROUCH_JUMP_VELOCITY := -250
 const SPEED_NORM = 300.0
-const JUMP_VELOCITY_NORM = -400.0
+const JUMP_VELOCITY_NORM = -600.0
+
 func _physics_process(delta: float) -> void:
 	# Gravity
 	if not is_on_floor():
