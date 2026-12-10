@@ -34,7 +34,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_mfdas")
 }],
 "loop": 1,
-"name": &"crouch",
+"name": &"crouch1",
 "speed": 5.0
 }, {
 "frames": [{
@@ -45,7 +45,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_t53lx")
 }],
 "loop": 1,
-"name": &"idle",
+"name": &"idle1",
 "speed": 2.0
 }, {
 "frames": [{
@@ -53,7 +53,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_cibgq")
 }],
 "loop": 1,
-"name": &"jump",
+"name": &"jump1",
 "speed": 5.0
 }, {
 "frames": [{
@@ -61,12 +61,12 @@ animations = [{
 "texture": SubResource("AtlasTexture_yi2kj")
 }],
 "loop": 1,
-"name": &"run",
+"name": &"run1",
 "speed": 5.0
 }, {
 "frames": [],
 "loop": 1,
-"name": &"sprint",
+"name": &"sprint1",
 "speed": 5.0
 }]
 
@@ -77,12 +77,12 @@ size = Vector2(20.000002, 19.666668)
 scale = Vector2(3, 3)
 script = ExtResource("1_4vejd")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=771548407]
+[node name="AnimatedSprite2D1" type="AnimatedSprite2D" parent="." unique_id=771548407]
 texture_filter = 1
 position = Vector2(0.6666667, 3.6666667)
 scale = Vector2(0.2, 0.2)
 sprite_frames = SubResource("SpriteFrames_dwu4l")
-animation = &"crouch"
+animation = &"sprint1"
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1026353035]
 position = Vector2(0.6666665, 3.8333335)

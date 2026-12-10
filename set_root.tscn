@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b45v7rg3i4cld" path="res://assets/images/Background/Brown.png" id="1_3tubg"]
 [ext_resource type="Texture2D" uid="uid://hsyumlc4w04k" path="res://assets/images/Tilemap/Terrain (16x16).png" id="1_un1q5"]
 [ext_resource type="PackedScene" uid="uid://c3g3jajlj2dh0" path="res://scenes/character_body_2d.tscn" id="2_wfbt4"]
+[ext_resource type="PackedScene" uid="uid://cc204anopbmfa" path="res://player_2.tscn" id="4_71dxb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wfbt4"]
 texture = ExtResource("1_un1q5")
@@ -302,8 +303,9 @@ sources/1 = SubResource("TileSetAtlasSource_wfbt4")
 [node name="SetRoot" type="Node2D" unique_id=204626672]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2014833534]
+offset_left = 5.0
 offset_right = 1260.0
-offset_bottom = 720.0
+offset_bottom = 708.0
 texture = ExtResource("1_3tubg")
 stretch_mode = 1
 
@@ -314,4 +316,7 @@ tile_map_data = PackedByteArray("AAAfACQAAQAGAAAAAAAfACUAAQAGAAEAAAAfACYAAQAGAAI
 tile_set = SubResource("TileSet_8kje1")
 
 [node name="player 1" parent="." unique_id=1502040373 instance=ExtResource("2_wfbt4")]
-position = Vector2(98, 576)
+position = Vector2(549, 544)
+
+[node name="player 2" parent="." unique_id=1482931935 instance=ExtResource("4_71dxb")]
+position = Vector2(723, 543)
