@@ -6,7 +6,7 @@ extends CharacterBody2D
 
 var SPEED = 300.0
 var JUMP_VELOCITY = -600.0
-const CROUCH_SPEED := 400.0
+const CROUCH_SPEED := 500.0
 const CROUCH_JUMP_VELOCITY := -250
 const SPEED_NORM = 300.0
 const JUMP_VELOCITY_NORM = -600.0
@@ -43,10 +43,13 @@ func _physics_process(delta: float) -> void:
 	elif not is_on_floor():
 		animated_sprite_2d.play("jump")
 	elif abs(velocity.x) > 1:
+		SPEED = SPEED_NORM
+		JUMP_VELOCITY = JUMP_VELOCITY_NORM
 		animated_sprite_2d.play("run")
+		SPEED = SPEED_NORM
+		JUMP_VELOCITY = JUMP_VELOCITY_NORM
 	else:
 		animated_sprite_2d.play("idle")
 		SPEED = SPEED_NORM
 		JUMP_VELOCITY = JUMP_VELOCITY_NORM
-
 	move_and_slide()
