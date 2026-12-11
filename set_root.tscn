@@ -316,7 +316,7 @@ tile_map_data = PackedByteArray("AAAfACQAAQAGAAAAAAAfACUAAQAGAAEAAAAfACYAAQAGAAI
 tile_set = SubResource("TileSet_8kje1")
 
 [node name="player 1" parent="." unique_id=1502040373 instance=ExtResource("2_wfbt4")]
-position = Vector2(549, 544)
+position = Vector2(609, 548)
 
-[node name="player 2" parent="." unique_id=1482931935 instance=ExtResource("4_71dxb")]
-position = Vector2(723, 543)
+[node name="CharacterBody2D" parent="." unique_id=1195594946 instance=ExtResource("4_71dxb")]
+position = Vector2(674, 557)
